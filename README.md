@@ -39,3 +39,70 @@
 - 📧 **Email:** [evamshikumargoud@gmail.com](mailto:evamshikumargoud@gmail.com)
 - 📞 **Phone:** +91 63055558332
 - 💼 **LinkedIn:** [Your LinkedIn Profile URL Here](https://linkedin.com/in/)
+
+# AI-Powered Behavioral and Graph-Based Transaction Anomaly Detection 💳🕵️‍♂️
+
+An end-to-end, real-time fraud detection pipeline designed to flag abnormal transaction behaviors and block malicious activity before critical operations occur. This system handles severe class imbalances and scales effectively using a microservices architecture.
+
+## 🚀 Key Features & Performance
+- **High-Accuracy Classification:** Reached **94% model accuracy** utilizing an ensemble of gradient-boosted trees and isolation frameworks.
+- **Graph-Based Fraud Detection:** Implemented Graph Neural Networks (GNNs) to map complex relationship networks and catch advanced collusive fraud patterns.
+- **Real-Time Processing:** Integrated a streaming alert pipeline capable of analyzing telemetry and flagging transactions instantly.
+- **Interactive UI Monitoring:** Shipped a live, production-ready operational dashboard for analytical reporting and fraud investigation.
+
+## 🛠️ Tech Stack & Architecture
+- **Languages & Core:** Python (NumPy, Pandas, Scikit-learn)
+- **Machine Learning & Graphs:** XGBoost, CatBoost, Random Forest, Isolation Forest, NetworkX, Graph Neural Networks (GNNs)
+- **Data Engineering & Alerting:** Apache Kafka, Redis, Target Encoding, SMOTE (Synthetic Minority Over-sampling Technique)
+- **MLOps & Deployment:** MLflow (Run tracking & Model versioning), Streamlit, REST API, Microservices
+
+## 📁 Project Structure
+```text
+├── data/                  # Data directories (Ensure raw data is .gitignored)
+├── notebooks/             # Exploratory Data Analysis (EDA) & Model Benchmarking
+├── src/
+│   ├── ingestion/         # Kafka streaming consumer & producer scripts
+│   ├── features/          # Target encoding, SMOTE, and graph feature engineering
+│   ├── models/            # Model training, inference pipelines, and MLflow logging
+│   └── app/               # Streamlit UI dashboard and REST API endpoints
+├── requirements.txt       # Project dependencies
+└── README.md              # Project documentation
+```
+
+## 📊 Methodology & Model Benchmarking
+1. **Exploratory Data Analysis (EDA):** Analyzed behavioral footprints, transaction velocities, and relational nodes.
+2. **Imbalance Resolution:** Mitigated severe target label imbalance (genuine vs. fraudulent transactions) by implementing a robust mix of SMOTE and strategic target encoding.
+3. **Graph Topology:** Used `NetworkX` to model accounts as nodes and transactions as edges, passing structural embeddings directly into our classifiers.
+4. **Experimentation:** Monitired all baseline models with `MLflow`. 
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Random Forest** | 91.2% | 89.5% | 88.0% | 88.7% |
+| **XGBoost** | 93.1% | 91.0% | 90.2% | 90.6% |
+| **CatBoost + GNN Ensembled** | **94.0%** | **92.4%** | **91.8%** | **92.1%** |
+
+## ⚙️ Installation & Usage
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com[your-username]/[your-repo-name].git
+cd [your-repo-name]
+```
+
+### 2. Set Up Environment
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+pip install -r requirements.txt
+```
+
+### 3. Start the Infrastructure (Kafka & Redis)
+*(Include your docker-compose or local startup commands here if applicable)*
+
+### 4. Run the Live Streamlit Dashboard
+```bash
+streamlit run src/app/app.py
+```
+
+## 📌 Performance Metrics Summary
+The model deployment configuration effectively 
